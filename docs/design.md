@@ -122,8 +122,8 @@ Both players start at **6,000 HP**.
 
 1. **Arming (3 seconds).** "Round 6" appears with the multiplier. Your blind power-ups (Bibi, Shield) glow. Tap one to arm it before you know the question. Your opponent cannot see what you armed.
 2. **Banners (1.5 seconds, only if someone armed something).** Armed power-ups are revealed with their full-screen line, to both players.
-3. **Question.** The question appears and the timer starts: 15 seconds for true/false, 20 for single choice, 30 for multiple select, plus up to 10 seconds of reading time for long questions.
-4. **Answering.** Tap an option and it is locked in. When either player answers, the other sees "Opponent answered" and their timer drops to **10 seconds** (or less if less was left), or 5 seconds if the first player used Gotta Go Fast. Someone who knows the answer barely notices. Someone searching their notes is in trouble.
+3. **Question.** The question appears and the timer starts: 17 seconds for true/false, 22 for single choice, 32 for multiple select, plus up to 10 seconds of reading time for long questions.
+4. **Answering.** Tap an option and it is locked in. When either player answers, the other sees "Opponent answered" and their timer drops to **12 seconds** (or less if less was left), or 5 seconds if the first player used Gotta Go Fast. Someone who knows the answer barely notices. Someone searching their notes is in trouble.
 5. **Reveal (5 seconds).** Both answers flip. The right option turns green, a wrong pick turns red, and your opponent's pick is marked with a small dot of their colour. Damage flies across, then one line of explanation. If you got it wrong, a small tag says "Saved to missed questions".
 
 Running out the timer counts as a wrong answer.
@@ -147,7 +147,7 @@ The lower scorer takes the difference as damage, times the round multiplier:
 
 **Cap:** one round deals at most **3,000** damage (half your starting HP), or **4,500** in a Bibi round. So no single answer ends a match from full HP.
 
-Example: round 6 (x2). You answer right after 4 of 20 seconds: 900 points. Your opponent answers wrong: 0. They take (900 - 0) x 2 = 1,800.
+Example: round 6 (x2). You answer right after 4 of 22 seconds: 909 points. Your opponent answers wrong: 0. They take (909 - 0) x 2 = 1,818.
 
 ### Damage on screen
 
@@ -374,7 +374,7 @@ Built later, in rough order of value:
 
 **Multiple-select scoring.** (a) All or nothing, without saying how many are right. (b) Partial credit per option. My pick: **(a)**. Under a timer, partial credit pays about half marks for tapping at random.
 
-**Countdown after the first answer.** Decided 2026-10-28: **10 seconds**, 5 with Gotta Go Fast (it was 5, and 2 with the old Hermes). Still short enough that looking answers up during a match is a losing move. In 2,000 simulated bot matches the median stays at 11 rounds, and the second answerer runs out of time in about 3% of rounds instead of 9%.
+**Countdown after the first answer.** Decided 2026-10-28: **10 seconds**, 5 with Gotta Go Fast (it was 5, and 2 with the old Hermes). Still short enough that looking answers up during a match is a losing move. In 2,000 simulated bot matches the median stays at 11 rounds, and the second answerer runs out of time in about 3% of rounds instead of 9%. Raised to **12 seconds** on 2026-12-14, together with 2 more seconds on every question timer (17, 22 and 32), because players ran out of time too often.
 
 **Where questions live in the vault.** (a) `docs/quiz/<course>/`, which the notes site already does not publish. (b) Next to the notes in `Courses/<course>/Quiz/`, which needs a change to the site so the answer files are not published. My pick: **(a)**. Nothing on notes.swasilewski.com changes, and a published answer file would let people look answers up mid-match.
 

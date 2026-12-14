@@ -22,7 +22,7 @@ export const TIMING = {
   /** Reveal phase after each question. */
   revealMs: 5000,
   /** Countdown the second player gets once the first one answers. */
-  countdownMs: 10000,
+  countdownMs: 12000,
   /** Countdown when the first answerer used Gotta Go Fast this round. */
   fastCountdownMs: 5000,
   /**
@@ -34,12 +34,12 @@ export const TIMING = {
 
 /** Question timer by type, before the reading bonus. */
 export const TIMER_MS_BY_TYPE: Record<QuestionType, number> = {
-  truefalse: 15000,
-  single: 20000,
-  cloze: 20000,
-  multi: 30000,
-  order: 30000,
-  match: 30000,
+  truefalse: 17000,
+  single: 22000,
+  cloze: 22000,
+  multi: 32000,
+  order: 32000,
+  match: 32000,
 };
 
 /**

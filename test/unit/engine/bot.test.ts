@@ -169,7 +169,7 @@ describe("planBotQuestion", () => {
   it("a known answer is the key; 50:50 only when unsure, Gotta Go Fast only when sure from round 3", () => {
     const q = makeQuestion({ rating: 1500 });
     for (let s = 0; s < 300; s++) {
-      const p = planBotQuestion(strong, q, 3, 1000, 20000, createRng(s));
+      const p = planBotQuestion(strong, q, 3, 1000, 22000, createRng(s));
       if (p.knows) {
         expect(isCorrect(q.key, p.answer)).toBe(true);
         expect(p.fiftyAt).toBeNull();
@@ -178,7 +178,7 @@ describe("planBotQuestion", () => {
         expect(p.fiftyAt).toBe(2500);
         expect(p.fastAt).toBeNull();
       }
-      const early = planBotQuestion(strong, q, 2, 1000, 20000, createRng(s));
+      const early = planBotQuestion(strong, q, 2, 1000, 22000, createRng(s));
       expect(early.fastAt).toBeNull();
     }
   });

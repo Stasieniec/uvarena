@@ -39,9 +39,9 @@ describe("scripted preview matches", () => {
   it("the ranked duel ends in a win on HP, and the loser sees the mirror", () => {
     const a = playScenario("duel", 0).store.getState();
     expect(a.phase).toBe("finished");
-    expect(a.result).toMatchObject({ result: "win", reason: "hp", hp: { you: 3117, opponent: 0 }, rounds: 9 });
+    expect(a.result).toMatchObject({ result: "win", reason: "hp", hp: { you: 3112, opponent: 0 }, rounds: 9 });
     const b = playScenario("duel", 1).store.getState();
-    expect(b.result).toMatchObject({ result: "loss", hp: { you: 0, opponent: 3117 } });
+    expect(b.result).toMatchObject({ result: "loss", hp: { you: 0, opponent: 3112 } });
   });
 
   it("the duel touches every banner, a disconnect and a cap", () => {

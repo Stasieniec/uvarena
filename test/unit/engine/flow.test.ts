@@ -184,7 +184,7 @@ describe("lobby and start", () => {
     d.connectAll();
     expect(d.state.phaseEndsAt! - d.now).toBe(1000); // 4000 * 0.2 = 800, floored to 1000
     d.toPhase("question", 1);
-    expect(d.q.timerMs).toBe(4000);
+    expect(d.q.timerMs).toBe(4400);
     d.event({ type: "disconnect", side: 1 });
     expect(d.lastMsg(0, "opponent_connection").forfeitAt).toBe(d.now + 9000);
   });
@@ -204,20 +204,20 @@ describe("a round", () => {
     expect(q0.options).toHaveLength(4);
     expect(q0.options.map((o) => o.id).some((id) => ["a", "b", "c", "d"].includes(id))).toBe(false);
     expect(q0.options.map((o) => o.id)).not.toEqual(q1.options.map((o) => o.id));
-    expect(q0.deadline - q0.shownAt).toBe(20000);
+    expect(q0.deadline - q0.shownAt).toBe(22000);
     expect(JSON.stringify(q0)).not.toContain('"key"');
   });
 
-  it("first answer starts the 10 s countdown; both answered ends the round at once", () => {
-    expect(TIMING.countdownMs).toBe(10000);
+  it("first answer starts the 12 s countdown; both answered ends the round at once", () => {
+    expect(TIMING.countdownMs).toBe(12000);
     const d = startedRanked();
     d.toPhase("question", 1);
     const shown = d.q.shownAt;
     d.answer(0, d.correct(0), shown + 4000);
-    expect(d.lastMsg(0, "answer_ack").countdownEnd).toBe(shown + 14000);
-    expect(d.lastMsg(1, "opponent_answered").countdownEnd).toBe(shown + 14000);
-    expect(d.state.phaseEndsAt).toBe(shown + 14000);
-    expect(view(d.state, 1, d.now).yourDeadline).toBe(shown + 14000);
+    expect(d.lastMsg(0, "answer_ack").countdownEnd).toBe(shown + 16000);
+    expect(d.lastMsg(1, "opponent_answered").countdownEnd).toBe(shown + 16000);
+    expect(d.state.phaseEndsAt).toBe(shown + 16000);
+    expect(view(d.state, 1, d.now).yourDeadline).toBe(shown + 16000);
     expect(view(d.state, 1, d.now).opponentAnswered).toBe(true);
     expect(view(d.state, 0, d.now).yourAnswer).toEqual(d.correct(0));
 
@@ -225,9 +225,9 @@ describe("a round", () => {
     expect(d.lastMsg(1, "answer_ack").countdownEnd).toBeNull();
     expect(d.state.phase).toBe("reveal");
     const r0 = d.lastMsg(0, "reveal");
-    expect(r0).toMatchObject({ yourScore: 900, opponentScore: 0, damageToOpponent: 900, damageToYou: 0, yourCorrect: true, opponentCorrect: false });
+    expect(r0).toMatchObject({ yourScore: 909, opponentScore: 0, damageToOpponent: 909, damageToYou: 0, yourCorrect: true, opponentCorrect: false });
     expect(r0.yourMs).toBe(4000);
-    expect(r0.hp).toEqual({ you: 6000, opponent: 5100 });
+    expect(r0.hp).toEqual({ you: 6000, opponent: 5091 });
     expect(r0.key).toEqual(d.correct(0));
     const r1 = d.lastMsg(1, "reveal");
     expect(r1.savedToMissed).toBe(true);
@@ -242,7 +242,7 @@ describe("a round", () => {
     const d = startedRanked();
     d.toPhase("question", 1);
     d.answer(0, d.wrong(0), d.q.shownAt + 1000);
-    expect(d.q.countdownEnd).toBe(d.q.shownAt + 11000);
+    expect(d.q.countdownEnd).toBe(d.q.shownAt + 13000);
   });
 
   it("the countdown never extends past the deadline", () => {
@@ -257,7 +257,7 @@ describe("a round", () => {
     d.toPhase("question", 1);
     const shown = d.q.shownAt;
     d.answer(0, d.correct(0), shown + 1000);
-    const end = shown + 11000;
+    const end = shown + 13000;
     expect(nextDeadline(d.state)).toBe(end + TIMING.graceMs);
 
     // Exactly at the end of grace: accepted.
@@ -274,8 +274,8 @@ describe("a round", () => {
     expectError(d, 1, "round_closed");
     const rec = d.state.rounds[0]!;
     expect(rec.sides[1]).toMatchObject({ timedOut: true, timedOutAfterCountdown: true, correct: false, score: 0 });
-    expect(rec.sides[0].score).toBe(975);
-    expect(d.lastMsg(1, "reveal").damageToYou).toBe(975);
+    expect(rec.sides[0].score).toBe(977);
+    expect(d.lastMsg(1, "reveal").damageToYou).toBe(977);
   });
 
   it("both time out: no damage, round ends at deadline plus grace", () => {
@@ -301,7 +301,7 @@ describe("a round", () => {
     expect(d.lastMsg(0, "question").multiplier).toBe(2);
     d.answer(0, d.correct(0), d.q.shownAt + 4000);
     d.answer(1, d.wrong(1), d.q.shownAt + 5000);
-    expect(d.lastMsg(1, "reveal").damageToYou).toBe(1800);
+    expect(d.lastMsg(1, "reveal").damageToYou).toBe(1818);
   });
 
   it("rejects malformed and out-of-turn answers without changing the state", () => {
@@ -357,7 +357,7 @@ describe("a round", () => {
     if (correct.kind === "options") d.answer(0, { kind: "options", ids: [...correct.ids].reverse() });
     d.answer(1, { kind: "options", ids: d.q.order[1].slice() });
     expect(d.state.rounds[0]!.sides.map((s) => s.correct)).toEqual([true, false]);
-    expect(d.lastMsg(0, "question").timerMs).toBe(30000);
+    expect(d.lastMsg(0, "question").timerMs).toBe(32000);
 
     d.toPhase("question", 2);
     expect(d.lastMsg(0, "question").options).toEqual([]);

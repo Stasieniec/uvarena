@@ -217,7 +217,7 @@ describe("Gotta Go Fast", () => {
     d.answer(0, d.correct(0), d.q.shownAt + 3000);
     expect(d.q.countdownEnd).toBe(d.q.shownAt + 3000 + TIMING.fastCountdownMs);
     expect(TIMING.fastCountdownMs).toBe(5000);
-    expect(TIMING.countdownMs).toBe(10000);
+    expect(TIMING.countdownMs).toBe(12000);
     expect(d.lastMsg(1, "opponent_answered").countdownEnd).toBe(d.q.shownAt + 8000);
   });
 

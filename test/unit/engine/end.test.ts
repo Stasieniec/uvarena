@@ -53,7 +53,7 @@ describe("knockout", () => {
       missedCount: 0,
       rematchUntil: null,
     });
-    expect(win.summary).toEqual({ correct: 1, answered: 1, fastestMs: 2000, biggestHit: 950, powerupsUsed: [] });
+    expect(win.summary).toEqual({ correct: 1, answered: 1, fastestMs: 2000, biggestHit: 955, powerupsUsed: [] });
     const loss = matchEnd(d.state, 1, d.now);
     expect(loss).toMatchObject({ result: "loss", missedCount: 1, summary: { correct: 0, answered: 1, fastestMs: null, biggestHit: 0 } });
 
@@ -105,7 +105,7 @@ describe("the 20-round limit and sudden death", () => {
     const rec = d.state.rounds[20]!;
     expect(rec).toMatchObject({ round: 21, suddenDeath: true, multiplier: 9 });
     expect(d.state.suddenDeath).toBe(1);
-    expect(rec.sides[0].damageTaken).toBe(225); // (750 - 725) * 9
+    expect(rec.sides[0].damageTaken).toBe(207); // (773 - 750) * 9
     d.tick(d.state.phaseEndsAt!);
     expect(d.state.result).toMatchObject({ winner: 1, reason: "rounds" });
     expect(view(d.state, 0, d.now).suddenDeath).toBe(1);

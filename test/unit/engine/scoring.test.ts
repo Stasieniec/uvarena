@@ -36,18 +36,18 @@ describe("multiplier", () => {
 
 describe("timerMs", () => {
   it("uses the timer by type", () => {
-    expect(timerMs({ type: "truefalse", timeS: null, words: 10 }, 1)).toBe(15000);
-    expect(timerMs({ type: "single", timeS: null, words: 10 }, 1)).toBe(20000);
-    expect(timerMs({ type: "cloze", timeS: null, words: 10 }, 1)).toBe(20000);
-    expect(timerMs({ type: "multi", timeS: null, words: 10 }, 1)).toBe(30000);
+    expect(timerMs({ type: "truefalse", timeS: null, words: 10 }, 1)).toBe(17000);
+    expect(timerMs({ type: "single", timeS: null, words: 10 }, 1)).toBe(22000);
+    expect(timerMs({ type: "cloze", timeS: null, words: 10 }, 1)).toBe(22000);
+    expect(timerMs({ type: "multi", timeS: null, words: 10 }, 1)).toBe(32000);
   });
 
   it("adds 1 s per started 15 words above 40, at most 10 s", () => {
-    expect(timerMs({ type: "single", timeS: null, words: 40 }, 1)).toBe(20000);
-    expect(timerMs({ type: "single", timeS: null, words: 41 }, 1)).toBe(21000);
-    expect(timerMs({ type: "single", timeS: null, words: 55 }, 1)).toBe(21000);
-    expect(timerMs({ type: "single", timeS: null, words: 56 }, 1)).toBe(22000);
-    expect(timerMs({ type: "single", timeS: null, words: 1000 }, 1)).toBe(30000);
+    expect(timerMs({ type: "single", timeS: null, words: 40 }, 1)).toBe(22000);
+    expect(timerMs({ type: "single", timeS: null, words: 41 }, 1)).toBe(23000);
+    expect(timerMs({ type: "single", timeS: null, words: 55 }, 1)).toBe(23000);
+    expect(timerMs({ type: "single", timeS: null, words: 56 }, 1)).toBe(24000);
+    expect(timerMs({ type: "single", timeS: null, words: 1000 }, 1)).toBe(32000);
   });
 
   it("lets the item's time override everything", () => {
@@ -55,7 +55,7 @@ describe("timerMs", () => {
   });
 
   it("applies the test-mode time scale with a floor", () => {
-    expect(timerMs({ type: "single", timeS: null, words: 10 }, 0.2)).toBe(4000);
+    expect(timerMs({ type: "single", timeS: null, words: 10 }, 0.2)).toBe(4400);
     expect(timerMs({ type: "single", timeS: 3, words: 10 }, 0.2)).toBe(1000);
   });
 });
